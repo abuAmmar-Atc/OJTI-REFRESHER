@@ -1,0 +1,1 @@
+{ "name": "ojti-refresher", "private": true, "scripts": { "dev": "wrangler dev", "deploy": "wrangler deploy", "db:init": "wrangler d1 execute ojti_refresher --remote --file=schema.sql" }, "devDependencies": { "wrangler": "^4.0.0" } }

@@ -1,0 +1,12 @@
+name = "ojti-refresher"
+main = "src/worker.js"
+compatibility_date = "2025-01-15"
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "ojti_refresher"
+database_id = "c43803ed-c6fc-4178-b25c-320d0268814d"

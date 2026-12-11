@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>OJTI Refresher · Instructor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Instructor console: courses, registration and reports. SACA blue band, white report sheets that print cleanly. */
+:root{color-scheme:light dark;--bg:light-dark(#f3f5fa,#0f1626);--card:light-dark(#fff,#18223a);--ink:light-dark(#1f2937,#e6ebf5);--mut:light-dark(#5a6270,#9aa6bd);--blue:#334f8f;--blue2:light-dark(#334f8f,#8fb0f0);--or:#ff6a13;--line:light-dark(#dbe1ec,#2c3a58);--ok:light-dark(#1d7a46,#5fd08f);--bad:light-dark(#b4261a,#ff8a7a);--soft:light-dark(#e8edf6,#22304f)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Outfit,Inter,sans-serif;line-height:1.1;margin:0;text-wrap:balance}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+.top{background:var(--blue);color:#fff;padding:22px max(5vw,16px)}
+.top .in{max-width:1200px;margin:0 auto;display:flex;flex-wrap:wrap;gap:10px 20px;align-items:end;justify-content:space-between}
+.top h1{font-size:clamp(26px,4vw,38px)}
+.kick{font-size:14px;opacity:.85}
+main{max-width:1200px;margin:0 auto;padding:22px max(5vw,16px) 60px;display:grid;gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(16px,2.5vw,26px)}
+.card h2{font-size:24px;color:var(--blue2);margin-bottom:10px}
+.card h3{font-size:18px;margin:16px 0 8px}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:18px}
+@media(max-width:860px){.grid2{grid-template-columns:minmax(0,1fr)}}
+label{display:grid;gap:5px;font-size:14px;font-weight:600}
+input,select,textarea{border:1.5px solid var(--line);border-radius:9px;padding:9px 11px;min-height:44px;background:var(--card);font-size:16px;font-weight:400}
+textarea{min-height:120px;font-family:inherit}
+.form{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));align-items:end}
+.btn{background:var(--blue);color:#fff;border:0;border-radius:9px;padding:10px 16px;min-height:44px;cursor:pointer;font-weight:600}
+.btn.alt{background:transparent;color:var(--blue2);border:1.5px solid var(--blue2)}
+.btn.sm{min-height:36px;padding:6px 10px;font-size:14px}
+.btn.del{background:transparent;color:var(--bad);border:1.5px solid var(--bad)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.list{display:grid;gap:6px}
+.course{display:flex;justify-content:space-between;gap:10px;align-items:center;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer;background:var(--card);text-align:left;width:100%}
+.course.on{border-color:var(--blue2);background:var(--soft)}
+.course small{color:var(--mut)}
+.pill{font-size:12px;border-radius:20px;padding:2px 8px;background:var(--soft);color:var(--mut);white-space:nowrap}
+.pill.open{color:var(--ok)}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
+th{color:var(--mut);font-weight:600;font-size:13px;white-space:nowrap}
+td:first-child{min-width:150px}
+td.num,th.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ok{color:var(--ok)}.no{color:var(--bad)}
+.note{color:var(--mut);font-size:14px}
+.err{color:var(--bad);min-height:1.3em;font-size:14px}
+.big{font-family:Outfit,sans-serif;font-size:30px;font-weight:700;color:var(--or)}
+.stats{display:flex;flex-wrap:wrap;gap:22px;margin:6px 0 14px}
+.stats div{display:grid}
+.stats span{font-size:13px;color:var(--mut)}
+a.link{color:var(--blue2);cursor:pointer;text-decoration:underline}
+.printhead{display:none}
+@media print{.top,.noprint,.grid2>.card:first-child{display:none!important}body{background:#fff;color:#000}.card{border:0;padding:0}.printhead{display:block;margin-bottom:10px}main{padding:0}.grid2{display:block}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top"><div class="in">
+  <div><div class="kick">ATC&amp;UAS Training Center · Course ATC 333</div><h1>OJTI Refresher · Instructor console</h1></div>
+  <div class="row noprint" id="topbtn"></div>
+</div></header>
+<main id="main"><section class="card"><p>Loading…</p></section></main>
+
+<script src="exercises.js"></script>
+<script>
+{
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ss={get(k){try{return sessionStorage.getItem('atc333a:'+k)}catch(e){return null}},set(k,v){try{v==null?sessionStorage.removeItem('atc333a:'+k):sessionStorage.setItem('atc333a:'+k,v)}catch(e){}}};
+let PIN=ss.get('pin'),COURSES=[],CUR=null,REP=null;
+const main=document.getElementById('main'),topbtn=document.getElementById('topbtn');
+const api=async(path,opt={})=>{const r=await fetch(path,{...opt,headers:{'content-type':'application/json','x-admin-pin':PIN||''}});const d=await r.json().catch(()=>({}));if(!r.ok)throw Object.assign(new Error(d.error||'Network error'),{status:r.status});return d};
+const EXS=window.ORDER.map(o=>o[0]);
+const exName=k=>EX[k].t.split(' · ')[0];
+const today=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
+
+function pinView(msg){topbtn.innerHTML='';main.innerHTML=`<section class="card" style="max-width:460px"><h2>Instructor sign-in</h2><p class="note">Enter the instructor PIN set for this site.</p><form id="pf" class="form" style="grid-template-columns:1fr"><label>PIN<input id="pin" type="password" autocomplete="current-password" required></label><div class="err" id="er">${esc(msg||'')}</div><button class="btn">Sign in</button></form></section>`;
+ document.getElementById('pf').addEventListener('submit',async e=>{e.preventDefault();PIN=document.getElementById('pin').value;try{await loadCourses();ss.set('pin',PIN);home()}catch(er){document.getElementById('er').textContent=er.message}})}
+async function loadCourses(){COURSES=await api('/api/admin/courses')}
+
+function home(){topbtn.innerHTML=`<button class="btn alt sm" style="color:#fff;border-color:#fff" id="out">Sign out</button>`;document.getElementById('out').onclick=()=>{PIN=null;ss.set('pin',null);pinView()};
+ main.innerHTML=`<div class="grid2"><section class="card noprint" id="left"></section><section class="card" id="right"></section></div>`;drawLeft();drawRight()}
+
+function drawLeft(){const L=document.getElementById('left');
+ L.innerHTML=`<h2>Courses</h2><div class="list">${COURSES.map(c=>`<button class="course ${CUR===c.id?'on':''}" data-id="${c.id}"><span><b>${esc(c.code)}</b><br><small>Starts ${esc(c.start_date)}${c.end_date?' · ends '+esc(c.end_date):''} · ${c.trainees} trainees</small></span><span class="pill ${c.active?'open':''}">${c.active?'Open':'Closed'}</span></button>`).join('')||'<p class="note">No course yet. Create the first one below.</p>'}</div>
+ <h3>New course</h3><form id="cf" class="form"><label>Course number<input id="cc" placeholder="ATC 333-01" required></label><label>Start date<input id="cs" type="date" value="${today()}" required></label><label>End date<input id="ce" type="date"></label><button class="btn">Create course</button></form><div class="err" id="cer"></div>`;
+ L.querySelectorAll('.course').forEach(b=>b.onclick=()=>{CUR=+b.dataset.id;drawLeft();drawRight()});
+ document.getElementById('cf').addEventListener('submit',async e=>{e.preventDefault();try{const d=await api('/api/admin/courses',{method:'POST',body:JSON.stringify({code:cc.value,start_date:cs.value,end_date:ce.value,title:'OJTI Refresher Course'})});await loadCourses();CUR=d.id;drawLeft();drawRight()}catch(er){document.getElementById('cer').textContent=er.message}})}
+
+async function drawRight(view='report'){const R=document.getElementById('right');
+ if(!CUR){R.innerHTML='<h2>Course report</h2><p class="note">Choose a course on the left, or create one. Then register the trainees; they sign in on the exercises page with the course, their name and their ID.</p>';return}
+ R.innerHTML='<p>Loading…</p>';
+ try{REP=await api('/api/admin/report/'+CUR)}catch(e){R.innerHTML=`<p class="err">${esc(e.message)}</p>`;return}
+ const c=REP.course;
+ R.innerHTML=`<div class="printhead"><b>Saudi Academy of Civil Aviation · ATC&amp;UAS Training Center</b></div>
+ <h2>${esc(c.code)} · ${esc(c.title)}</h2><p class="note">Starts ${esc(c.start_date)}${c.end_date?' · ends '+esc(c.end_date):''} · ${REP.trainees.length} trainees · ${c.active?'open for sign-in':'closed for sign-in'}</p>
+ <div class="row noprint"><button class="btn sm ${view==='report'?'':'alt'}" data-v="report">Course report</button><button class="btn sm ${view==='items'?'':'alt'}" data-v="items">Item analysis</button><button class="btn sm ${view==='reg'?'':'alt'}" data-v="reg">Register trainees</button><button class="btn sm alt" id="csv">Download CSV</button><button class="btn sm alt" id="pr">Print / PDF</button><button class="btn sm alt" id="tog">${c.active?'Close course':'Reopen course'}</button></div><div id="body" style="margin-top:14px"></div>`;
+ R.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>drawRight(b.dataset.v));
+ document.getElementById('pr').onclick=()=>window.print();
+ document.getElementById('csv').onclick=downloadCsv;
+ document.getElementById('tog').onclick=async()=>{await api('/api/admin/courses/'+CUR,{method:'PATCH',body:JSON.stringify({active:!c.active})});await loadCourses();drawLeft();drawRight(view)};
+ ({report:courseReport,items:itemAnalysis,reg:register})[view]()}
+
+function byTrainee(){const m={};for(const a of REP.answers){(m[a.trainee_id]=m[a.trainee_id]||{});(m[a.trainee_id][a.ex]=m[a.trainee_id][a.ex]||{})[a.item]=a}return m}
+function scores(rec,k){const n=itemCount(k);let f=0,l=0,done=0;for(let i=0;i<n;i++){const a=rec&&rec[k]&&rec[k][i];if(a){done++;f+=a.first_correct;l+=a.correct}}return{n,done,f,l}}
+function courseReport(){const B=document.getElementById('body'),m=byTrainee();
+ let tf=0,tn=0,started=0;
+ const rows=REP.trainees.map(t=>{const rec=m[t.id];let F=0,N=0,D=0;const cells=EXS.map(k=>{const s=scores(rec,k);F+=s.f;N+=s.n;D+=s.done;return s.done?`<td class="num">${s.f}/${s.n}${s.done<s.n?` <span class="note">(${s.done} done)</span>`:''}</td>`:'<td class="num note">—</td>'});
+  if(D){started++;tf+=F;tn+=N}const last=rec?Object.values(rec).flatMap(x=>Object.values(x)).map(a=>a.updated_at).sort().pop():'';
+  return `<tr><td><a class="link" data-t="${t.id}">${esc(t.name)}</a><br><span class="note">${esc(t.staff_no)}${t.unit?' · '+esc(t.unit):''}</span></td>${cells.join('')}<td class="num"><b>${N&&D?Math.round(F/N*100)+'%':'—'}</b></td><td class="num note">${last?esc(last.slice(0,16).replace('T',' ')):''}</td></tr>`});
+ B.innerHTML=`<div class="stats"><div><b class="big">${started}/${REP.trainees.length}</b><span>trainees started</span></div><div><b class="big">${tn?Math.round(tf/tn*100)+'%':'—'}</b><span>class average, first attempt</span></div></div>
+ <div class="scroll"><table><thead><tr><th>Trainee</th>${EXS.map(k=>`<th class="num">${esc(exName(k))}</th>`).join('')}<th class="num">Total</th><th class="num">Last activity (UTC)</th></tr></thead><tbody>${rows.join('')||'<tr><td colspan="9" class="note">No trainees registered yet.</td></tr>'}</tbody></table></div>
+ <p class="note">Scores are first-attempt answers: correct / items. Exercise 11 counts grades within one point of the key, plus the assessor-error question. Exercises are formative and not part of the course result.</p>`;
+ B.querySelectorAll('[data-t]').forEach(a=>a.onclick=()=>traineeReport(+a.dataset.t))}
+
+function itemAnalysis(){const B=document.getElementById('body');const st={};for(const a of REP.answers){const k=a.ex+'|'+a.item;(st[k]=st[k]||{n:0,w:0});st[k].n++;if(!a.first_correct)st[k].w++}
+ B.innerHTML=`<p class="note">Share of trainees who answered each item wrongly at the first attempt. Items missed by half the class or more are marked for review.</p>`+EXS.map(k=>`<h3>${esc(EX[k].t)}</h3><div class="scroll"><table><thead><tr><th>No.</th><th>Item</th><th>Key</th><th class="num">Answered</th><th class="num">Wrong first time</th></tr></thead><tbody>${Array.from({length:itemCount(k)},(_,i)=>{const s=st[k+'|'+i]||{n:0,w:0};const p=s.n?Math.round(s.w/s.n*100):null;return `<tr><td>${i+1}</td><td>${esc(itemText(k,i))}</td><td>${esc(itemKey(k,i))}</td><td class="num">${s.n}</td><td class="num ${p!=null&&p>=50?'no':''}"><b>${p==null?'—':p+'%'}</b>${p!=null&&p>=50?' review':''}</td></tr>`}).join('')}</tbody></table></div>`).join('')}
+
+function register(){const B=document.getElementById('body');
+ B.innerHTML=`<h3>Add one trainee</h3><form id="af" class="form"><label>Full name<input id="an" required></label><label>ID (employee / trainee no.)<input id="as" required></label><label>Unit<input id="au" placeholder="e.g. Jeddah Approach"></label><button class="btn">Add</button></form>
+ <h3>Or paste a list</h3><p class="note">One trainee per line: name, ID, unit (unit optional). Example: Saud Alqarni, 104233, Jeddah Tower</p><textarea id="bl"></textarea><div class="row"><button class="btn" id="ba">Add the list</button></div><div class="err" id="rer"></div>
+ <h3>Registered trainees</h3><div class="scroll"><table><thead><tr><th>Name</th><th>ID</th><th>Unit</th><th></th></tr></thead><tbody>${REP.trainees.map(t=>`<tr><td>${esc(t.name)}</td><td>${esc(t.staff_no)}</td><td>${esc(t.unit)}</td><td class="num"><button class="btn del sm" data-d="${t.id}">Remove</button></td></tr>`).join('')||'<tr><td colspan="4" class="note">None yet.</td></tr>'}</tbody></table></div>`;
+ const add=async list=>{const er=document.getElementById('rer');try{const d=await api('/api/admin/courses/'+CUR+'/trainees',{method:'POST',body:JSON.stringify({trainees:list})});await loadCourses();drawLeft();await drawRight('reg');document.getElementById('rer').textContent=`${d.added} added.`+(d.skipped.length?' Not added: '+d.skipped.join('; '):'')}catch(e){er.textContent=e.message}};
+ document.getElementById('af').addEventListener('submit',e=>{e.preventDefault();add([{name:an.value,staff_no:as.value,unit:au.value}])});
+ document.getElementById('ba').onclick=()=>add(bl.value.split('\n').map(l=>l.split(/[,\t;]/).map(x=>x.trim())).filter(p=>p[0]).map(p=>({name:p[0],staff_no:p[1]||'',unit:p[2]||''})));
+ B.querySelectorAll('[data-d]').forEach(b=>{let armed=false;b.onclick=async()=>{if(!armed){armed=true;b.textContent='Remove with answers?';return}await api('/api/admin/trainees/'+b.dataset.d,{method:'DELETE'});await loadCourses();drawLeft();drawRight('reg')}})}
+
+async function traineeReport(id){const B=document.getElementById('body');B.innerHTML='<p>Loading…</p>';
+ const d=await api('/api/admin/trainee/'+id);const t=d.trainee;const m={};for(const a of d.answers)(m[a.ex]=m[a.ex]||{})[a.item]=a;
+ let F=0,N=0;
+ B.innerHTML=`<div class="row noprint"><button class="btn alt sm" id="bk">← Back to the course report</button></div>
+ <h3 style="font-size:22px">${esc(t.name)}</h3><p class="note">ID ${esc(t.staff_no)}${t.unit?' · '+esc(t.unit):''} · ${esc(t.code)} · starts ${esc(t.start_date)}</p>`+
+ EXS.map(k=>{const rows=Array.from({length:itemCount(k)},(_,i)=>{const a=m[k]&&m[k][i];if(a){F+=a.first_correct;N++}return `<tr><td>${i+1}</td><td>${esc(itemText(k,i))}</td><td>${esc(itemKey(k,i))}</td><td class="${a?(a.first_correct?'ok':'no'):''}">${a?esc(a.first_answer):'—'}</td><td class="${a?(a.correct?'ok':'no'):''}">${a?esc(a.answer)+(a.attempts>1?` <span class="note">(${a.attempts} tries)</span>`:''):'—'}</td></tr>`}).join('');
+  const s=scores(m,k);return `<h3>${esc(EX[k].t)} <span class="note">· first attempt ${s.f}/${s.n}</span></h3><div class="scroll"><table><thead><tr><th>No.</th><th>Item</th><th>Key</th><th>First answer</th><th>Latest answer</th></tr></thead><tbody>${rows}</tbody></table></div>`}).join('')+
+ `<p class="note" style="margin-top:14px">Items answered: ${N}. Exercises are formative; the course result is recorded on Form 6.</p>`;
+ document.getElementById('bk').onclick=()=>drawRight('report')}
+
+function downloadCsv(){const m=byTrainee();const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
+ const head=['Course','Start date','Trainee','ID','Unit','Exercise','Item','Item text','Key','First answer','First correct','Latest answer','Latest correct','Attempts','Updated (UTC)'];
+ const out=[head.map(q).join(',')];
+ for(const t of REP.trainees)for(const k of EXS)for(let i=0;i<itemCount(k);i++){const a=m[t.id]&&m[t.id][k]&&m[t.id][k][i];out.push([REP.course.code,REP.course.start_date,t.name,t.staff_no,t.unit,exName(k),i+1,itemText(k,i),itemKey(k,i),a?a.first_answer:'',a?(a.first_correct?'Yes':'No'):'',a?a.answer:'',a?(a.correct?'Yes':'No'):'',a?a.attempts:'',a?a.updated_at:''].map(q).join(','))}
+ const blob=new Blob(['﻿'+out.join('\r\n')],{type:'text/csv'});const u=URL.createObjectURL(blob);const l=document.createElement('a');l.href=u;l.download=`${REP.course.code.replace(/\W+/g,'_')}_exercise_results.csv`;document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),2000)}
+
+(async()=>{if(!PIN)return pinView();try{await loadCourses();home()}catch(e){pinView(e.status===401?'':e.message)}})();
+}
+</script>
+</body>
+</html>

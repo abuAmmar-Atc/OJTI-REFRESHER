@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OJTI Refresher Exercises</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* VOICE: calm classroom workbook for qualified OJTIs; precise, no fuss.
+   IDEA: an instructor's exercise card stack, like the SACA handout pages.
+   PICTURE: the live exercise card itself, large, with a progress strip of 16 exercises.
+   COLOUR and TYPE: SACA blue field, white cards, orange for the one thing that matters; Outfit + Inter.
+   LAYOUT: blue band with title and exercise picker; one card column; results bar at the end. */
+:root{color-scheme:light dark;--bg:light-dark(#f3f5fa,#0f1626);--card:light-dark(#fff,#18223a);--ink:light-dark(#1f2937,#e6ebf5);--mut:light-dark(#5a6270,#9aa6bd);--blue:#334f8f;--blue2:light-dark(#334f8f,#8fb0f0);--or:#ff6a13;--line:light-dark(#dbe1ec,#2c3a58);--ok:light-dark(#1d7a46,#5fd08f);--bad:light-dark(#b4261a,#ff8a7a);--soft:light-dark(#e8edf6,#22304f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Outfit,Inter,sans-serif;line-height:1.1;text-wrap:balance;margin:0}
+button,select,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{background:var(--blue);color:#fff;padding:clamp(22px,3.5vw,44px) max(5vw,16px) 0}
+.top .in{max-width:1000px;margin:0 auto}
+.kick{font-size:14px;opacity:.85}
+.top h1{font-size:clamp(28px,4.5vw,44px);margin:6px 0 10px}
+.who{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:10px 0 18px}
+.who input{background:#fff;color:#1f2937;border:0;border-radius:8px;padding:10px 12px;font-size:16px;width:min(320px,100%);min-height:44px}
+.who span{font-size:14px;opacity:.85}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:0;scrollbar-width:thin}
+.tabs a{flex:none;color:#fff;text-decoration:none;padding:10px 14px;border-radius:10px 10px 0 0;font-size:15px;background:rgba(255,255,255,.1);min-height:44px;display:flex;align-items:center;gap:6px}
+.tabs a.on{background:var(--bg);color:var(--ink);font-weight:600}
+.tabs a .d{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.35)}
+.tabs a.done .d{background:var(--or)}
+</style>
+<style>
+.top{background:var(--blue);color:#fff;padding:clamp(22px,3.5vw,44px) max(5vw,16px) 0}
+.top .in{max-width:1000px;margin:0 auto}
+.kick{font-size:14px;opacity:.85}
+.top h1{font-size:clamp(28px,4.5vw,44px);margin:6px 0 10px}
+.who{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin:6px 0 18px;font-size:15px}
+.who b{font-size:17px}
+.who button{background:transparent;border:1.5px solid rgba(255,255,255,.6);color:#fff;border-radius:8px;padding:8px 14px;min-height:40px;cursor:pointer}
+.tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:thin}
+.tabs a{flex:none;color:#fff;text-decoration:none;padding:10px 14px;border-radius:10px 10px 0 0;font-size:15px;background:rgba(255,255,255,.1);min-height:44px;display:flex;align-items:center;gap:6px}
+.tabs a.on{background:var(--bg);color:var(--ink);font-weight:600}
+.tabs a .d{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.35)}
+.tabs a.done .d{background:var(--or)}
+.login{max-width:520px;margin:28px auto;display:grid;gap:14px}
+.login label{display:grid;gap:6px;font-weight:600;font-size:15px}
+.login select,.login input{border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;min-height:46px;font-size:16px;background:var(--card);color:var(--ink);font-weight:400}
+.err{color:var(--bad);min-height:1.4em;font-size:15px}
+.sync{font-size:13px;opacity:.85}
+</style>
+<header class="top"><div class="in">
+  <div class="kick">ATC&amp;UAS Training Center · Saudi Academy of Civil Aviation</div>
+  <h1>OJTI Refresher · Classroom exercises</h1>
+  <div class="who" id="who"><span>Sign in with the course and your registered ID.</span></div>
+  <nav class="tabs" id="tabs" aria-label="Exercises"></nav>
+</div></header>
+<style>
+main{max-width:1000px;margin:0 auto;padding:24px max(5vw,16px) 60px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:clamp(18px,3vw,32px);box-shadow:0 6px 24px rgba(20,35,70,.06)}
+.meta{color:var(--or);font-weight:600;font-size:14px}
+.card h2{font-size:clamp(26px,3.4vw,36px);margin:4px 0 8px;color:var(--blue2)}
+.obj{color:var(--mut);margin:0 0 18px;max-width:70ch}
+.item{border-top:1px solid var(--line);padding:16px 0}
+.item:first-of-type{border-top:0}
+.q{font-weight:600;margin:0 0 10px}
+.q b{color:var(--blue2);margin-right:6px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{border:1.5px solid var(--line);background:var(--card);border-radius:10px;padding:9px 14px;min-height:44px;cursor:pointer}
+.opt:hover{border-color:var(--blue2)}
+.opt.sel{border-color:var(--blue2);background:var(--soft)}
+.opt.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,transparent)}
+.opt.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,transparent)}
+.fb{margin-top:10px;padding:10px 14px;border-radius:10px;background:var(--soft);font-size:15px}
+.fb.ok b{color:var(--ok)}.fb.no b{color:var(--bad)}
+.btn{background:var(--blue);color:#fff;border:0;border-radius:10px;padding:11px 18px;min-height:44px;cursor:pointer;font-weight:600}
+.btn.alt{background:transparent;color:var(--blue2);border:1.5px solid var(--blue2)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:18px}
+.score{font-family:Outfit,sans-serif;font-size:22px;color:var(--or);font-weight:700}
+table{width:100%;border-collapse:collapse;font-size:15px;margin:8px 0 14px}
+th,td{border-bottom:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}
+th{color:var(--mut);font-weight:600;font-size:14px}
+td.n{white-space:nowrap;font-weight:600;color:var(--blue2)}
+select.g{border:1.5px solid var(--line);border-radius:8px;padding:8px;min-height:44px;background:var(--card);font-size:16px}
+.timer{display:flex;align-items:center;gap:12px;margin:0 0 14px}
+.bar{flex:1;height:10px;background:var(--soft);border-radius:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--or);width:100%;transition:width .2s linear}
+.sit{font-size:clamp(19px,2.4vw,23px);font-weight:500;margin:6px 0 16px;max-width:60ch}
+.flash{border:1.5px solid var(--line);border-radius:12px;padding:14px 16px;margin:10px 0;cursor:pointer}
+.flash .a{display:none;margin-top:8px;color:var(--mut)}
+.flash.open .a{display:block}
+.flash .a b{color:var(--ink)}
+.note{font-size:14px;color:var(--mut)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
+.rclip{position:relative;height:clamp(260px,46vw,420px);border-radius:12px;overflow:hidden;background:#0f1b2b}
+.rclip canvas{position:absolute;inset:0;width:100%;height:100%}
+.rclk{position:absolute;right:10px;top:8px;color:#e8f1f5;font:600 14px Consolas,monospace;background:rgba(0,0,0,.35);padding:2px 8px;border-radius:6px}
+.rlog{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:4px;font-size:15px}
+.rlog li{padding:6px 10px;border-radius:8px;background:var(--soft)}
+.rlog li b{color:var(--blue2);margin-right:6px}
+.rlog li.info{background:transparent;border:1px dashed var(--line);color:var(--mut)}
+</style>
+<main><section class="card" id="view" aria-live="polite"><p>Loading…</p></section></main>
+<script src="exercises.js"></script>
+<script src="radar.js"></script>
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ls={get(k){try{return localStorage.getItem('atc333:'+k)}catch(e){return null}},set(k,v){try{v==null?localStorage.removeItem('atc333:'+k):localStorage.setItem('atc333:'+k,v)}catch(e){}}};
+const EX=window.EX,CAL=window.CAL,LOG=window.LOG,REV=window.REV;
+let TOKEN=ls.get('token'),ME=null;const S={};
+const api=async(path,opt={})=>{const r=await fetch(path,{...opt,headers:{'content-type':'application/json'}});const d=await r.json().catch(()=>({}));if(!r.ok)throw Object.assign(new Error(d.error||'Network error'),{status:r.status});return d};
+const queue=[];let sending=false;
+function send(ex,item,answer){queue.push({ex,item,answer,correct:isRight(ex,item,answer)});flush()}
+async function flush(){if(sending||!queue.length)return;sending=true;const sy=document.getElementById('sync');
+ while(queue.length){const q=queue[0];try{await api('/api/answer',{method:'POST',body:JSON.stringify({token:TOKEN,...q})});queue.shift();if(sy)sy.textContent='Saved to the course record.'}catch(e){if(e.status===401){signOut('Your session ended. Please sign in again.');break}if(sy)sy.textContent='Not saved yet: check the connection. Retrying…';await new Promise(r=>setTimeout(r,4000))}}
+ sending=false}
+const who=document.getElementById('who');
+const ORDER=[...window.ORDER,['review','Review'],['results','My results']];
+const view=document.getElementById('view'),tabs=document.getElementById('tabs');
+const scoreOf=k=>{const a=S[k]||{};const e=EX[k];if(!e||e.type==='calib')return null;let c=0,n=0;e.items.forEach((it,i)=>{if(a[i]!=null){n++;const ok=Array.isArray(it[1])?it[1].includes(a[i]):a[i]===it[1];if(ok)c++}});return{c,n,t:e.items.length}};
+function drawTabs(cur){tabs.innerHTML=ORDER.map(([k,l])=>{const s=scoreOf(k);const done=(s&&s.n===s.t)||(k==='ex11'&&S.ex11&&S.ex11.done);return `<a href="#${k}" class="${k===cur?'on':''} ${done?'done':''}">${k.startsWith('ex')?'<span class="d"></span>Ex ':''}${esc(l)}</a>`}).join('')}
+function head(e){return `<div class="meta">${esc(e.m)}</div><h2>${esc(e.t)}</h2><p class="obj">${esc(e.o)}</p>`}
+function fbHtml(ok,note,right){return `<div class="fb ${ok?'ok':'no'}"><b>${ok?'Correct.':'Not quite.'}</b> ${right&&!ok?'Key: '+esc(right)+'. ':''}${esc(note)}</div>`}
+function choice(k){const e=EX[k],a=S[k]=S[k]||{};
+ view.innerHTML=head(e)+e.items.map((it,i)=>{const ans=a[i];const done=ans!=null;const ok=done&&ans===it[1];
+  return `<div class="item"><p class="q"><b>${k==='ex1'?String.fromCharCode(65+i):i+1}</b>${esc(it[0])}</p><div class="opts">${e.opts.map(o=>`<button class="opt ${done&&o===it[1]?'right':''} ${done&&o===ans&&!ok?'wrong':''}" data-i="${i}" data-o="${esc(o)}" ${done?'disabled':''}>${esc(o)}</button>`).join('')}</div>${done?fbHtml(ok,it[2],it[1]):''}</div>`}).join('')+foot(k);
+ view.querySelectorAll('.opt').forEach(b=>b.addEventListener('click',()=>{const i=+b.dataset.i;a[i]=b.dataset.o;send(k,i,b.dataset.o);choice(k);drawTabs(k)}));bindFoot(k)}
+function foot(k){const s=scoreOf(k);return `<div class="row"><span class="score">${s.c} / ${s.t}</span><button class="btn alt" id="reset">Try again</button>${nextBtn(k)}</div>`}
+function nextBtn(k){const i=ORDER.findIndex(o=>o[0]===k);const n=ORDER[i+1];return n?`<a class="btn" href="#${n[0]}" style="text-decoration:none">Next: ${n[0].startsWith('ex')?'Exercise ':''}${esc(n[1])}</a>`:''}
+function bindFoot(k){const r=document.getElementById('reset');if(r)r.addEventListener('click',()=>{S[k]={};route()})}
+let tmr=null;
+function timed(k){const e=EX[k],a=S[k]=S[k]||{};clearInterval(tmr);
+ const i=e.items.findIndex((_,j)=>a[j]==null);
+ if(i<0){view.innerHTML=head(e)+`<table class="stack"><thead><tr><th>No.</th><th>Situation</th><th>Your level</th><th>Key and words</th></tr></thead><tbody>${e.items.map((it,j)=>{const ok=it[1].includes(a[j]);return `<tr><td class="n">${j+1}</td><td>${esc(it[0])}</td><td style="color:var(${ok?'--ok':'--bad'})">${esc(a[j]==='—'?'No answer in time':a[j])}</td><td><b>${esc(it[1].join(' or '))}</b> · ${esc(it[2])}</td></tr>`}).join('')}</tbody></table>`+foot(k);bindFoot(k);drawTabs(k);return}
+ const it=e.items[i];let left=20;
+ view.innerHTML=head(e)+`<div class="note" style="margin-bottom:6px">Situation ${i+1} of ${e.items.length} · Watch the replay. It stops at the moment you must decide; then you have 20 seconds.</div><div id="clip"></div><div id="dec" hidden><div class="timer"><span class="score" id="sec">20</span><div class="bar"><i id="bar"></i></div></div><p class="sit">${esc(it[0])}</p><div class="opts">${e.opts.map(o=>`<button class="opt" data-o="${esc(o)}">${esc(o)}</button>`).join('')}</div><p class="note">Say your exact words aloud, then choose the level.</p><div id="fb"></div></div>`;
+ let started=false;const go=()=>{if(started)return;started=true;document.getElementById('dec').hidden=false;startTimer()};
+ if(window.RadarClips)RadarClips.play(document.getElementById('clip'),i,go);else go();
+ const fin=o=>{clearInterval(tmr);a[i]=o;send(k,i,o);drawTabs(k);const ok=it[1].includes(o);
+  view.querySelectorAll('.opt').forEach(b=>{b.disabled=true;if(it[1].includes(b.dataset.o))b.classList.add('right');else if(b.dataset.o===o)b.classList.add('wrong')});
+  document.getElementById('fb').innerHTML=(o==='—'?`<div class="fb no"><b>Time is up.</b> Key: ${esc(it[1].join(' or '))}. ${esc(it[2])}</div>`:fbHtml(ok,it[2],it[1].join(' or ')))+`<div class="row"><button class="btn" id="nx">${i+1<e.items.length?'Next situation':'See summary'}</button></div>`;
+  document.getElementById('nx').addEventListener('click',()=>timed(k))};
+ view.querySelectorAll('.opt').forEach(b=>b.addEventListener('click',()=>fin(b.dataset.o)));
+ function startTimer(){tmr=setInterval(()=>{left-=.25;const s=document.getElementById('sec'),br=document.getElementById('bar');if(!s){clearInterval(tmr);return}s.textContent=Math.ceil(left);br.style.width=(left/20*100)+'%';if(left<=0)fin('—')},250)}}
+function calib(){const e=EX.ex11,a=S.ex11=S.ex11||{g:{}};
+ view.innerHTML=head(e)+`<h3 style="font-size:18px;margin:0 0 4px">Session log · Approach, Phase 2, OJTI under assessment</h3><table><thead><tr><th>Min</th><th>What happened</th></tr></thead><tbody>${LOG.map(r=>`<tr><td class="n">${r[0]}</td><td>${esc(r[1])}</td></tr>`).join('')}</tbody></table>
+ <table class="stack"><thead><tr><th>Competency</th><th>Your grade</th>${a.done?'<th>Key</th><th>Deciding evidence</th>':''}</tr></thead><tbody>${CAL.map((c,i)=>{const g=a.g[i];const ok=g&&Math.min(...c[1].map(x=>Math.abs(x-g)))<=1;
+  return `<tr><td>${esc(c[0])}</td><td><select class="g" data-i="${i}" ${a.done?'disabled':''} aria-label="Grade for ${esc(c[0])}"><option value="">Grade</option>${[1,2,3,4].map(n=>`<option ${g==n?'selected':''}>${n}</option>`).join('')}</select></td>${a.done?`<td style="color:var(${ok?'--ok':'--bad'})"><b>${c[1].join('–')}</b> ${ok?'within one point':'discuss'}</td><td>${esc(c[2])}</td>`:''}</tr>`}).join('')}</tbody></table>
+ <p class="q">If every competency were graded 3 or 4 because of minute 04, which assessor error would that be?</p><div class="opts">${['Recency','Halo','Central tendency','Similarity'].map(o=>`<button class="opt h ${a.done&&o==='Halo'?'right':''} ${a.done&&a.h===o&&o!=='Halo'?'wrong':''} ${!a.done&&a.h===o?'sel':''}" data-o="${o}" ${a.done?'disabled':''}>${o}</button>`).join('')}</div>
+ ${a.done?`<div class="fb ${a.h==='Halo'?'ok':'no'}"><b>${a.h==='Halo'?'Correct.':'Not quite.'}</b> One strong event colouring every grade is a halo error. Grade each competency separately from timed evidence.</div>`:''}
+ <div class="row">${a.done?'<button class="btn alt" id="reset">Try again</button>'+nextBtn('ex11'):'<button class="btn" id="chk">Compare with the key</button><span class="note" id="msg"></span>'}</div>`;
+ view.querySelectorAll('select.g').forEach(s=>s.addEventListener('change',()=>{a.g[s.dataset.i]=+s.value||null}));
+ view.querySelectorAll('.opt.h').forEach(b=>b.addEventListener('click',()=>{a.h=b.dataset.o;calib()}));
+ const ck=document.getElementById('chk');if(ck)ck.addEventListener('click',()=>{if(CAL.some((_,i)=>!a.g[i])||!a.h){document.getElementById('msg').textContent='Grade all four competencies and answer the question first.';return}a.done=true;CAL.forEach((_,i)=>send('ex11',i,String(a.g[i])));send('ex11',4,a.h);calib();drawTabs('ex11')});
+ const r=document.getElementById('reset');if(r)r.addEventListener('click',()=>{S.ex11={g:{}};calib()})}
+function review(){view.innerHTML=`<div class="meta">All chapters · before the final examination</div><h2>Review questions</h2><p class="obj">Answer aloud or in your group, then tap a card to see the expected answer.</p>`+REV.map(r=>`<div class="flash" tabindex="0" role="button"><div class="note">${esc(r[0])}</div><div class="q" style="margin:4px 0 0">${esc(r[1])}</div><div class="a"><b>Answer:</b> ${esc(r[2])}</div></div>`).join('')+`<div class="row">${nextBtn('review')}</div>`;
+ view.querySelectorAll('.flash').forEach(f=>{const t=()=>f.classList.toggle('open');f.addEventListener('click',t);f.addEventListener('keydown',ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();t()}})})}
+function results(){const nm=ME.name+' · ID '+ME.staff_no;const lines=[`${ME.code} · OJTI Refresher · Exercise results`,`Participant: ${nm}`,`Date: ${new Date().toLocaleDateString('en-GB')}`];
+ const rows=ORDER.filter(o=>EX[o[0]]).map(([k])=>{const e=EX[k];if(e.type==='calib'){const a=S.ex11||{};const v=a.done?CAL.map((c,i)=>`${c[0].split(' ')[0]}:${a.g[i]}`).join(' ')+` · error: ${a.h}`:'not done';lines.push(`${e.t}: ${v}`);return [e.t,v]}const s=scoreOf(k);const v=s.n?`${s.c} / ${s.t}${s.n<s.t?` (${s.n} answered)`:''}`:'not done';lines.push(`${e.t}: ${v}`);return [e.t,v]});
+ view.innerHTML=`<div class="meta">Summary for the instructor</div><h2>My results</h2><p class="obj">Your answers are saved to the course record automatically; your instructor sees them in the course report. These exercises are formative: they give feedback and are not marked.</p><table><thead><tr><th>Exercise</th><th>Result</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${esc(r[0])}</td><td class="n">${esc(r[1])}</td></tr>`).join('')}</tbody></table><div class="row"><button class="btn" id="cp">Copy my results</button><span class="note" id="cpm"></span></div><p class="note" style="margin-top:18px">Exercises 4, 5, 7, 8, 10 and 12–16 are written or role-play exercises: complete them in the Exercises Book and on Forms 2–5.</p>`;
+ document.getElementById('cp').addEventListener('click',async()=>{const m=document.getElementById('cpm');try{await navigator.clipboard.writeText(lines.join('\n'));m.textContent='Copied.'}catch(e){m.textContent='Copy was blocked: select the table and copy it instead.'}});
+}
+function route(){clearInterval(tmr);const k=(location.hash||'#ex1').slice(1);drawTabs(k);
+ if(k==='review')return review();if(k==='results')return results();const e=EX[k]||EX.ex1;const key=EX[k]?k:'ex1';
+ if(e.type==='choice')choice(key);else if(e.type==='timed')timed(key);else calib();window.scrollTo({top:0})}
+
+function signOut(msg){TOKEN=null;ME=null;ls.set('token',null);for(const k of Object.keys(S))delete S[k];loginView(msg)}
+async function loginView(msg){tabs.innerHTML='';who.innerHTML='<span>Sign in with the course and your registered ID.</span>';
+ view.innerHTML=`<div class="meta">Sign in</div><h2>Choose your course</h2><p class="obj">Your instructor registered you for this course. Choose the course, then your name, and enter your ID.</p>
+ <form class="login" id="lf"><label>Course<select id="c" required><option value="">Loading courses…</option></select></label>
+ <label>Your name<select id="t" required disabled><option value="">Choose the course first</option></select></label>
+ <label>Your ID (employee or trainee number)<input id="sn" required autocomplete="off" inputmode="text"></label>
+ <div class="err" id="er">${esc(msg||'')}</div><button class="btn" type="submit">Sign in</button></form>`;
+ const c=document.getElementById('c'),t=document.getElementById('t'),er=document.getElementById('er');
+ try{const cs=await api('/api/courses');c.innerHTML=cs.length?'<option value="">Choose…</option>'+cs.map(x=>`<option value="${x.id}">${esc(x.code)} · starts ${esc(x.start_date)}</option>`).join(''):'<option value="">No open course yet</option>'}catch(e){er.textContent=e.message}
+ c.addEventListener('change',async()=>{t.disabled=true;t.innerHTML='<option value="">Loading…</option>';if(!c.value){t.innerHTML='<option value="">Choose the course first</option>';return}
+  try{const ts=await api('/api/courses/'+c.value+'/trainees');t.innerHTML=ts.length?'<option value="">Choose…</option>'+ts.map(x=>`<option value="${x.id}">${esc(x.name)}</option>`).join(''):'<option value="">No names registered yet</option>';t.disabled=!ts.length}catch(e){er.textContent=e.message}});
+ document.getElementById('lf').addEventListener('submit',async ev=>{ev.preventDefault();er.textContent='';
+  try{const d=await api('/api/login',{method:'POST',body:JSON.stringify({course_id:c.value,trainee_id:t.value,staff_no:document.getElementById('sn').value})});TOKEN=d.token;ls.set('token',TOKEN);await start()}catch(e){er.textContent=e.message}})}
+async function start(){
+ try{const d=await api('/api/me?token='+encodeURIComponent(TOKEN||''));ME=d.me;for(const a of d.answers){S[a.ex]=S[a.ex]||{};if(a.ex==='ex11'){S.ex11.g=S.ex11.g||{};if(a.item===4)S.ex11.h=a.answer;else S.ex11.g[a.item]=+a.answer}else S[a.ex][a.item]=a.answer}
+  if(S.ex11&&S.ex11.h&&Object.keys(S.ex11.g||{}).length===4)S.ex11.done=true}catch(e){return loginView(e.status===401?'':e.message)}
+ who.innerHTML=`<span><b>${esc(ME.name)}</b> · ${esc(ME.code)} · ID ${esc(ME.staff_no)}</span><span class="sync" id="sync"></span><button type="button" id="so">Sign out</button>`;
+ document.getElementById('so').addEventListener('click',()=>signOut());route()}
+window.addEventListener('hashchange',()=>{if(ME)route()});
+if(TOKEN)start();else loginView();
+}
+</script>
+</body>
+</html>
